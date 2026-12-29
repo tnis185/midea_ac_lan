@@ -212,3 +212,64 @@ async def test_sv3_estimate_registration(
         assert all(entity.native_value is None for entity in sensors)
         assert len(binary_sensors) == 1
         assert binary_sensors[0].is_on is None
+
+
+@pytest.mark.parametrize(
+    ("key", "unit", "device_class"),
+    [
+        ("ibh1_observed_runtime", "s", SensorDeviceClass.DURATION),
+        ("ibh1_estimated_energy", "kWh", SensorDeviceClass.ENERGY),
+        (
+            "ibh1_current_operation_duration",
+            "s",
+            SensorDeviceClass.DURATION,
+        ),
+        (
+            "ibh1_last_operation_duration",
+            "s",
+            SensorDeviceClass.DURATION,
+        ),
+        ("ibh2_observed_runtime", "s", SensorDeviceClass.DURATION),
+        ("ibh2_estimated_energy", "kWh", SensorDeviceClass.ENERGY),
+        (
+            "ibh2_current_operation_duration",
+            "s",
+            SensorDeviceClass.DURATION,
+        ),
+        (
+            "ibh2_last_operation_duration",
+            "s",
+            SensorDeviceClass.DURATION,
+        ),
+    ],
+)
+def test_ibh_accounting_metadata(
+    key: str,
+    unit: str,
+    device_class: SensorDeviceClass,
+) -> None:
+    """Expose session estimates without claiming persistent meter totals."""
+    attributes: dict[str, Any] = {key: None}
+    entity = sensor.MideaSensor(controller(attributes), key)
+    assert entity.native_unit_of_measurement == unit
+    assert entity.device_class is device_class
+    assert entity.state_class is None
+    assert entity.entity_category is EntityCategory.DIAGNOSTIC
+    assert supports_device("17100007", 0, entity._config)
+    assert not supports_device("17100003", 0, entity._config)
+    assert not entity._config.get("default")
+    for value in (None, 0, 0.125):
+        attributes[key] = value
+        assert entity.native_value == value
+
+
+@pytest.mark.parametrize("key", ["ibh1_runtime_fresh", "ibh2_runtime_fresh"])
+@pytest.mark.parametrize("value", [None, False, True])
+def test_ibh_accounting_freshness(key: str, value: bool | None) -> None:
+    """Keep disabled, stale and fresh accounting states distinct."""
+    entity = binary_sensor.MideaBinarySensor(controller({key: value}), key)
+    assert entity.is_on is value
+    assert entity._config["required_attribute"] == key
+    assert not entity._config.get("default")
+    assert supports_device("17100007", 0, entity._config)
+    assert not supports_device("17100003", 0, entity._config)
