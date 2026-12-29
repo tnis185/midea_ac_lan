@@ -486,7 +486,7 @@ class MideaIbhPersistentSensor(MideaSensor, RestoreEntity):
 
     @property
     def native_value(self) -> StateType:
-        """Return a persistent estimate only after a valid source sample."""
+        """Persistent estimate after a valid source sample."""
         return self._counter.total if self._reported else None
 
     @property
@@ -514,7 +514,12 @@ class MideaIbhPersistentSensor(MideaSensor, RestoreEntity):
 
     @callback
     def update_state(self, status: Any) -> None:  # ruff:ignore[any-type]
-        """Dispatch the paired raw value and session onto the HA event loop."""
+        """Dispatch the paired raw value and session onto the HA event loop.
+
+        Raises:
+            RuntimeError: If dispatch fails while the event loop remains open.
+
+        """
         if self.hass is None:
             return
         if self.hass.is_stopping or self.hass.loop.is_closed():

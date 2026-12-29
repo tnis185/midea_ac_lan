@@ -4,7 +4,13 @@ from math import isfinite
 
 
 def _number(value: object) -> float | None:
-    """Accept only finite nonnegative native counter values."""
+    """Accept only finite nonnegative native counter values.
+
+    Returns
+    -------
+    Valid native counter value, or None.
+
+    """
     if isinstance(value, bool) or not isinstance(value, int | float):
         return None
     try:
@@ -42,7 +48,13 @@ class IbhPersistentCounter:
             self.last_value = raw
 
     def checkpoint(self) -> dict[str, float | str | None]:
-        """Return native-unit values independent of HA display conversion."""
+        """Return native-unit values independent of HA display conversion.
+
+        Returns
+        -------
+        Serializable native counter checkpoint.
+
+        """
         return {
             "total": self.total,
             "session": self.session,
@@ -50,7 +62,13 @@ class IbhPersistentCounter:
         }
 
     def observe(self, session: object, value: object) -> bool:
-        """Add a new sample, ignoring missing or backwards same-session values."""
+        """Add a new sample, ignoring missing or backwards same-session values.
+
+        Returns
+        -------
+        Whether the observation was accepted.
+
+        """
         raw = _number(value)
         if not isinstance(session, str) or not session or raw is None:
             return False
