@@ -3003,6 +3003,18 @@
       "ibh2_last_operation_duration": {
         "name": "IBH2 last complete operation duration"
       },
+      "ibh1_cumulative_observed_runtime": {
+        "name": "IBH1 cumulative observed runtime"
+      },
+      "ibh1_cumulative_estimated_energy": {
+        "name": "IBH1 cumulative estimated electricity"
+      },
+      "ibh2_cumulative_observed_runtime": {
+        "name": "IBH2 cumulative observed runtime"
+      },
+      "ibh2_cumulative_estimated_energy": {
+        "name": "IBH2 cumulative estimated electricity"
+      },
       "ibh1_total_run_time": {
         "name": "IBH1 total run time (raw 2F10)"
       },

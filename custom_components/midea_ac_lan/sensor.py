@@ -26,6 +26,7 @@ from midealan.devices.e3.cloud import E3DayReport
 
 from .cloud import MideaCloudCoordinator, create_cloud_report_coordinator
 from .const import CONF_REFRESH_INTERVAL, DEVICES, DOMAIN, supports_device
+from .ibh_counter import IbhPersistentCounter
 from .midea_devices import MIDEA_DEVICES
 from .midea_entity import MideaEntity
 
@@ -107,6 +108,9 @@ async def async_setup_entry(
         elif config.get("state_from_flags"):
             sensor = MideaFlagStateSensor(device, entity_key)
             sensors.append(sensor)
+        elif config.get("persistent_ibh_counter"):
+            if "ibh_runtime_session" in device.attributes:
+                sensors.append(MideaIbhPersistentSensor(device, entity_key))
         elif config.get("restore_last_value"):
             sensor = MideaLastValueSensor(device, entity_key)
             sensors.append(sensor)
@@ -467,6 +471,82 @@ class MideaFlagStateSensor(MideaSensor):
 
         """
         return cast("dict[str, str]", self._config["state_from_flags"])
+
+
+class MideaIbhPersistentSensor(MideaSensor, RestoreEntity):
+    """Accumulate settled IBH session values across HA restarts."""
+
+    def __init__(self, device: MideaDevice, entity_key: str) -> None:
+        """Initialize an independent native-unit counter."""
+        super().__init__(device, entity_key)
+        self._counter = IbhPersistentCounter()
+        self._source = self._config["persistent_ibh_counter"]
+        self._reported = False
+        self._active = False
+
+    @property
+    def native_value(self) -> StateType:
+        """Return a persistent estimate only after a valid source sample."""
+        return self._counter.total if self._reported else None
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        """Save the native-unit checkpoint, including the last session value."""
+        return {"ibh_counter_checkpoint": self._counter.checkpoint()}
+
+    async def async_added_to_hass(self) -> None:
+        """Restore before subscribing, then consume the current snapshot."""
+        if last_state := await self.async_get_last_state():
+            self._counter.restore(
+                last_state.attributes.get("ibh_counter_checkpoint"),
+            )
+        self._active = True
+        await super().async_added_to_hass()
+        self._reported = self._counter.observe(
+            self._device.get_attribute("ibh_runtime_session"),
+            self._device.get_attribute(self._source),
+        )
+
+    async def async_will_remove_from_hass(self) -> None:
+        """Stop accepting updates before removing the subscription."""
+        self._active = False
+        await super().async_will_remove_from_hass()
+
+    @callback
+    def update_state(self, status: Any) -> None:  # ruff:ignore[any-type]
+        """Dispatch the paired raw value and session onto the HA event loop."""
+        if self.hass is None:
+            return
+        if self.hass.is_stopping or self.hass.loop.is_closed():
+            return
+        if self._source not in status and "ibh_runtime_session" not in status:
+            super().update_state(status)
+            return
+        snapshot = dict(status)
+        try:
+            loop = asyncio.get_running_loop()
+        except RuntimeError:
+            loop = None
+        if loop is self.hass.loop:
+            self._async_apply_counter(snapshot)
+        else:
+            try:
+                self.hass.add_job(self._async_apply_counter, snapshot)
+            except RuntimeError:
+                if not self.hass.loop.is_closed():
+                    raise
+
+    @callback
+    def _async_apply_counter(self, status: dict[str, Any]) -> None:
+        """Apply a paired update without rereading a newer device session."""
+        if not self._active:
+            return
+        session = status.get("ibh_runtime_session")
+        if self._source in status:
+            self._reported = self._counter.observe(session, status[self._source])
+        elif session != self._counter.session:
+            self._reported = False
+        self.schedule_update_if_running()
 
 
 class MideaLastValueSensor(MideaSensor, RestoreSensor):

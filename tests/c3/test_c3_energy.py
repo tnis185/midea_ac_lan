@@ -28,6 +28,7 @@ ENERGY_CONFIGS = {
     if config.get("models") == ["17100007"]
     and config.get("type") is Platform.SENSOR
     and config.get("state_class") is not None
+    and not config.get("persistent_ibh_counter")
 }
 
 
