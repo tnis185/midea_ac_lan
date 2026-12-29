@@ -513,6 +513,9 @@
       "compressor_on": {
         "name": "Compressor - Running"
       },
+      "sv3_position_calibrated": {
+        "name": "SV3 estimate calibrated"
+      },
       "defrost_state": {
         "name": "Defrost active"
       },
@@ -2954,6 +2957,21 @@
       },
       "temp_tw_out": {
         "name": "Temperature Tw_out - Water Outlet"
+      },
+      "sv3_estimated_angle": {
+        "name": "SV3 estimated angle"
+      },
+      "sv3_estimated_percent": {
+        "name": "SV3 estimated opening"
+      },
+      "sv3_current_command_duration": {
+        "name": "SV3 current command duration"
+      },
+      "sv3_last_opening_duration": {
+        "name": "SV3 last opening command duration"
+      },
+      "sv3_last_closing_duration": {
+        "name": "SV3 last closing command duration"
       },
       "ibh1_total_run_time": {
         "name": "IBH1 total run time (raw 2F10)"
