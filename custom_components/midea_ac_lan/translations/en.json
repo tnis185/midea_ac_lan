@@ -513,6 +513,18 @@
       "compressor_on": {
         "name": "Compressor - Running"
       },
+      "sv3_position_calibrated": {
+        "name": "SV3 estimate calibrated"
+      },
+      "ibh1_runtime_fresh": {
+        "name": "IBH1 runtime telemetry fresh"
+      },
+      "ibh2_runtime_fresh": {
+        "name": "IBH2 runtime telemetry fresh"
+      },
+      "defrost_state": {
+        "name": "Defrost active"
+      },
       "ibh1_on": {
         "name": "Heater - IBH1"
       },
@@ -2951,6 +2963,75 @@
       },
       "temp_tw_out": {
         "name": "Temperature Tw_out - Water Outlet"
+      },
+      "sv3_estimated_angle": {
+        "name": "SV3 estimated angle"
+      },
+      "sv3_estimated_percent": {
+        "name": "SV3 estimated opening"
+      },
+      "sv3_current_command_duration": {
+        "name": "SV3 current command duration"
+      },
+      "sv3_last_opening_duration": {
+        "name": "SV3 last opening command duration"
+      },
+      "sv3_last_closing_duration": {
+        "name": "SV3 last closing command duration"
+      },
+      "ibh1_observed_runtime": {
+        "name": "IBH1 observed session runtime"
+      },
+      "ibh1_estimated_energy": {
+        "name": "IBH1 estimated session electricity"
+      },
+      "ibh1_current_operation_duration": {
+        "name": "IBH1 current operation duration"
+      },
+      "ibh1_last_operation_duration": {
+        "name": "IBH1 last complete operation duration"
+      },
+      "ibh2_observed_runtime": {
+        "name": "IBH2 observed session runtime"
+      },
+      "ibh2_estimated_energy": {
+        "name": "IBH2 estimated session electricity"
+      },
+      "ibh2_current_operation_duration": {
+        "name": "IBH2 current operation duration"
+      },
+      "ibh2_last_operation_duration": {
+        "name": "IBH2 last complete operation duration"
+      },
+      "ibh1_cumulative_observed_runtime": {
+        "name": "IBH1 cumulative observed runtime"
+      },
+      "ibh1_cumulative_estimated_energy": {
+        "name": "IBH1 cumulative estimated electricity"
+      },
+      "ibh2_cumulative_observed_runtime": {
+        "name": "IBH2 cumulative observed runtime"
+      },
+      "ibh2_cumulative_estimated_energy": {
+        "name": "IBH2 cumulative estimated electricity"
+      },
+      "ibh1_total_run_time": {
+        "name": "IBH1 total run time (raw 2F10)"
+      },
+      "ibh2_total_run_time": {
+        "name": "IBH2 total run time (raw 2F10)"
+      },
+      "ibh1_total_run_time_20a0_raw": {
+        "name": "IBH1 total run time (raw 20A0)"
+      },
+      "ibh2_total_run_time_20a0_raw": {
+        "name": "IBH2 total run time (raw 20A0)"
+      },
+      "zone1_curve_type": {
+        "name": "Zone 1 curve number"
+      },
+      "zone2_curve_type": {
+        "name": "Zone 2 curve number"
       },
       "comp_total_run_time": {
         "name": "Energy - Compressor Run Time"

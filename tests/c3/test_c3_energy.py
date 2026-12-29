@@ -25,7 +25,10 @@ ENERGY_CONFIGS = {
         "dict[str, dict[str, Any]]",
         MIDEA_DEVICES[C3]["entities"],
     ).items()
-    if config.get("models") == ["17100007"] and config.get("type") is Platform.SENSOR
+    if config.get("models") == ["17100007"]
+    and config.get("type") is Platform.SENSOR
+    and config.get("state_class") is not None
+    and not config.get("persistent_ibh_counter")
 }
 
 
