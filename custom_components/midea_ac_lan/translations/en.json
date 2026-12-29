@@ -513,6 +513,9 @@
       "compressor_on": {
         "name": "Compressor - Running"
       },
+      "defrost_state": {
+        "name": "Defrost active"
+      },
       "ibh1_on": {
         "name": "Heater - IBH1"
       },
@@ -2951,6 +2954,24 @@
       },
       "temp_tw_out": {
         "name": "Temperature Tw_out - Water Outlet"
+      },
+      "ibh1_total_run_time": {
+        "name": "IBH1 total run time (raw 2F10)"
+      },
+      "ibh2_total_run_time": {
+        "name": "IBH2 total run time (raw 2F10)"
+      },
+      "ibh1_total_run_time_20a0_raw": {
+        "name": "IBH1 total run time (raw 20A0)"
+      },
+      "ibh2_total_run_time_20a0_raw": {
+        "name": "IBH2 total run time (raw 20A0)"
+      },
+      "zone1_curve_type": {
+        "name": "Zone 1 curve number"
+      },
+      "zone2_curve_type": {
+        "name": "Zone 2 curve number"
       },
       "comp_total_run_time": {
         "name": "Energy - Compressor Run Time"
